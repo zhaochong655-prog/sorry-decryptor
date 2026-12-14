@@ -1,0 +1,25 @@
+# Build outputs, local samples and recovery material
+/sorry-decryptor
+*.exe
+*.test
+*.partial
+.build-*/
+*.pem
+*.der
+*.pfx
+*.p12
+*.key
+*.sorry
+*.rox
+*.dmp
+*.DMP
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.zip
+*.log
+.env*
+/private/
+/samples/
+/recovered/
