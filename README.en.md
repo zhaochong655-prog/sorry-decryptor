@@ -8,6 +8,8 @@ An offline recovery tool for **one** file format with the `.sorry` suffix. It us
 
 ## Windows quick start
 
+`MSBuild (2).DMP` was the name of an existing file in one incident. It is optional. See [where to look for an existing dump](WORKFLOW.md#finding-existing-dumps) if you have retained incident files or backups. If you have the matching key, you can proceed without any dump.
+
 Extract the [Windows x64 release](https://github.com/zhaochong655-prog/sorry-decryptor/releases/latest) in a private local folder. Run **Start-Recovery.cmd**, put copies in `Input`, then run it again. On other platforms use `./sorry-decryptor recover ./Input`.
 
 - Start with one or more `.sorry` files. Optional existing `.DMP` files are checked for the same encrypted envelope only. A hit does not supply a key. No secrets are extracted from process memory.

@@ -8,6 +8,8 @@
 
 ## Windows 双击恢复
 
+**到哪里找 `MSBuild (2).DMP`？** 这是一次事件中已经保存的进程转储文件名，安装包里没有这份文件。请先查找当时留下的[转储副本或备份](WORKFLOW.md#existing-dumps)。没有转储也可以直接使用密钥恢复。
+
 1. 下载 [Windows x64 ZIP](https://github.com/zhaochong655-prog/sorry-decryptor/releases/download/v1.1.0/sorry-decryptor-v1.1.0-windows-amd64.zip)，完整解压到私密的本地目录。双击 **Start-Recovery.cmd** 打开 `Input`。
 2. 放入一份或多份 `.sorry` 副本。按下表添加你已有的材料。无需上传任何文件。
 3. 再次双击 **Start-Recovery.cmd**。查看新建的 `Result-*\report.json` 和 `Result-*\files\`。每次运行都生成独立的结果目录。

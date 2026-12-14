@@ -14,6 +14,17 @@
 | 密文与已取得的适用密钥 | 逐条验证和输出解密内容 |
 | 密文、适用密钥与可信原件或摘要 | 额外检查整份输出是否符合预期 |
 
+<a id="existing-dumps"></a>
+
+## 到哪里找已有的 MSBuild (2).DMP
+
+在[这个案例](CASE-STUDY.md)中，用户在原服务器上已经留存了多份进程转储，并在重装前把其中一份复制到另一台电脑。记录能确认该文件曾在当时的 Windows 用户临时目录中，但无法确认最初由哪个工具生成。`(2)` 只是这份文件名的一部分，其他设备上的文件名和目录可能不同。
+
+1. **先看当时保留的资料。** 在你有权访问的事件归档、转存目录或原系统备份副本中，用文件资源管理器搜索 `MSBuild*.dmp`。若当时改过文件名，可在同一归档内搜索 `*.dmp`，根据采集记录、时间和来源电脑确认归属。不要从网上下载同名转储。
+2. **若由别人处置过事件，** 向负责当时事件的管理员或响应人员索取已经保存的副本，说明原电脑和事发时间。请使用私密渠道。转储可能包含内存中的业务内容，切勿上传到公开问题区。
+3. **只用相关副本做关联检查。** 保留原件，复制一份到解压目录下的 `Input`，同时放入同一事件的 `.sorry` 副本。双击 `Start-Recovery.cmd`，查看最新结果目录中 `report.json` 的 `evidence`。文件名无需改成 `MSBuild (2).DMP`。匹配仅表示出现过相同密文。
+4. **找不到也可以继续。** [微软说明](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)指出，转储记录特定时刻的进程状态。重装后重新启动同名程序不能重现当时的内存。不要为了制作转储重新运行可疑程序。可只放密文做检查，或同时提供已有的匹配密钥直接恢复。
+
 ## 1. 在干净电脑上准备材料
 
 - 如果感染仍在发生，请先让有权限的响应团队处置。保留原始证据及其采集记录，只在副本上操作。参考 [CISA 勒索软件事件响应指南](https://www.cisa.gov/stopransomware/ransomware-guide)。
@@ -105,6 +116,16 @@ flowchart TD
 ---
 
 # Offline recovery workflow
+
+### Finding existing dumps
+
+The [case study](CASE-STUDY.md#recovery-case-study) used a dump already saved on the original machine and copied elsewhere before reinstallation. Its name and the original user's temporary directory were specific to that incident. The record does not establish which tool originally produced it.
+
+Search retained incident folders or authorized backup copies for `MSBuild*.dmp` in File Explorer. If files were renamed, check `*.dmp` against the collection time and source machine. Alternatively, ask the incident responder for an existing copy through a private channel. Keep dump files private. Do not download unrelated dumps or rerun suspicious software.
+
+Place a relevant copy alongside a related `.sorry` file in `Input`, run the launcher and review `evidence` in the new report. The filename need not match the example. A dump reflects [one moment in a process](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio). If none was preserved, skip this optional check.
+
+### Running the recovery
 
 1. Work on private copies in an isolated, trusted environment. Preserve original evidence. Do not rerun suspicious programs to obtain additional dumps.
 2. Place one or more `.sorry` files in `Input`. Optional existing `.DMP` copies are checked for complete ciphertext matches only. See the [case study](CASE-STUDY.md#recovery-case-study). Neither a match nor an original file produces a decryption key.
