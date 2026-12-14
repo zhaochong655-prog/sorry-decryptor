@@ -12,7 +12,8 @@ import (
 	"strings"
 )
 
-const usage = `Sorry Decryptor 1.0.0 | offline recovery for one .sorry variant
+const usage = `Sorry Decryptor 1.1.0 | offline recovery for one .sorry variant
+  sorry-decryptor recover INPUT_DIRECTORY
   sorry-decryptor inspect FILE.sorry
   sorry-decryptor verify  (-rsa SESSION.pem | -key FILE.key) [-sha256 HEX] FILE.sorry
   sorry-decryptor decrypt (-rsa SESSION.pem | -key FILE.key) [-sha256 HEX] -out NEW_FILE FILE.sorry
@@ -146,6 +147,12 @@ func run(args []string, w io.Writer) error {
 		return nil
 	}
 	command := args[0]
+	if command == "recover" {
+		if len(args) != 2 {
+			return errors.New("usage: sorry-decryptor recover INPUT_DIRECTORY")
+		}
+		return recoverDirectory(args[1], w)
+	}
 	fs := flag.NewFlagSet(command, flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	var pemPath, keyPath, output, expected string

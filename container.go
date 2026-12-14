@@ -28,6 +28,7 @@ const (
 )
 
 var errAuth = errors.New("authentication failed: check the key, file variant and file integrity")
+var errDigest = errors.New("inner file does not match the supplied SHA-256")
 
 type material struct {
 	rsaKey  *rsa.PrivateKey
@@ -190,7 +191,7 @@ func process(in io.Reader, out io.Writer, m *material, expected string) (res rep
 	if g != nil {
 		res.sum = hex.EncodeToString(hash.Sum(nil))
 		if expected != "" && !strings.EqualFold(expected, res.sum) {
-			return res, errors.New("inner file does not match the supplied SHA-256")
+			return res, errDigest
 		}
 	}
 	return res, nil

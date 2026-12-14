@@ -4,7 +4,16 @@ An offline recovery tool for **one** file format with the `.sorry` suffix. It us
 
 **You need a matching key to decrypt.** Building a program cannot recover a missing key. With only the affected file you can run `inspect` to check its structure. This tool removes one outer layer. For example, the result of recovering `example.bin.rox.sorry` may still be encrypted as `example.bin.rox`.
 
-[中文说明](README.md) · [Format and limitations](FORMAT.md) · [MIT license](LICENSE)
+[中文说明](README.md) · [Workflow](WORKFLOW.md#offline-recovery-workflow) · [Redacted case study](CASE-STUDY.md#recovery-case-study) · [Format and limitations](FORMAT.md) · [MIT license](LICENSE)
+
+## Windows quick start
+
+Extract the [Windows x64 release](https://github.com/zhaochong655-prog/sorry-decryptor/releases/latest) in a private local folder. Run **Start-Recovery.cmd**, put copies in `Input`, then run it again. On other platforms use `./sorry-decryptor recover ./Input`.
+
+- Start with one or more `.sorry` files. Optional existing `.DMP` files are checked for the same encrypted envelope only. A hit does not supply a key. No secrets are extracted from process memory.
+- Include `session.pem` for RSA recovery or `example.bin.sorry.key` for the individual file `example.bin.sorry`. Use `file.key` only when there is exactly one input. A raw file key is 32 bytes.
+- Add `example.bin.sorry.original` or `example.bin.sorry.sha256` for independent digest verification. These reference files cannot replace a key.
+- Read `Result-*/report.json`. Successful outputs are in `Result-*/files`. Missing keys or failures produce a nonzero exit code. Keep reports private, as they contain names and recovered file hashes.
 
 ## Get the program
 

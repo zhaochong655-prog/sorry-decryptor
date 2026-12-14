@@ -2,13 +2,31 @@
 
 离线恢复工具，处理一种以 `0xFF` 开头的 `.sorry` 文件格式。提供格式检查、持钥验证、单文件解密、批量恢复和本地构建。只使用 Go 标准库。
 
-**解密前需要对应的 RSA 会话私钥或单个文件的 AES 密钥。** 编译程序不会生成已有文件的密钥。只有受损文件、没有密钥时，可以运行 `inspect` 检查结构。后缀相同的文件可能使用不同格式。
+**先用一份 `.sorry` 副本就能开始检查。** 若已有相关的 `.DMP` 副本，程序还可以检查两者是否关联。实际解密需要匹配的 RSA 会话私钥或单文件 AES 密钥。仅凭扩展名、密文、原件或转储命中结果不能保证解密。
 
-[English guide](README.en.md) · [文件格式与验证边界](FORMAT.md) · [MIT 许可](LICENSE)
+[下载 Windows x64 版](https://github.com/zhaochong655-prog/sorry-decryptor/releases/latest) · [完整处理流程](WORKFLOW.md) · [MSBuild (2).DMP 案例](CASE-STUDY.md) · [English](README.en.md) · [文件格式](FORMAT.md) · [MIT 许可](LICENSE)
+
+## Windows 双击恢复
+
+1. 下载 [Windows x64 ZIP](https://github.com/zhaochong655-prog/sorry-decryptor/releases/download/v1.1.0/sorry-decryptor-v1.1.0-windows-amd64.zip)，完整解压到私密的本地目录。双击 **Start-Recovery.cmd** 打开 `Input`。
+2. 放入一份或多份 `.sorry` 副本。按下表添加你已有的材料。无需上传任何文件。
+3. 再次双击 **Start-Recovery.cmd**。查看新建的 `Result-*\report.json` 和 `Result-*\files\`。每次运行都生成独立的结果目录。
+
+| 放入 Input 的文件 | 程序能做什么 |
+| --- | --- |
+| `example.bin.sorry` | 检查结构、统计记录、按加密封装分组 |
+| 另附 `MSBuild (2).DMP` 等已有转储（可选） | 只比对完整的密文封装，报告关联，不提取私钥 |
+| 另附 `session.pem`（RSA 会话私钥） | 逐文件试解并检查所有记录的认证标签 |
+| 或附 `example.bin.sorry.key`（32 字节原始 AES） | 只尝试与它同名的文件。仅有一个样本时也可命名为 `file.key` |
+| 另附 `example.bin.sorry.original` 或 `example.bin.sorry.sha256`（可选） | 对成功试解的结果核对可信原件或其 SHA-256 |
+
+**看结果时先看每个文件的状态。** `ENVELOPE_MATCH_ONLY` 仅表示转储里出现过对应密文。`NEED_KEY` 表示缺少密钥。`AUTHENTICATED` 表示现存记录均通过认证。`VERIFIED` 还要求整份结果与提供的可信摘要或原件匹配。没有密钥时请保留原件和已有转储，在私密渠道联系获授权的事件响应人员。
+
+公开程序不从感染机或内存转储提取密钥。如何看待转储命中、哪些步骤能复现、哪些材料还缺，请看 [完整处理流程](WORKFLOW.md) 和 [案例记录](CASE-STUDY.md)。
 
 ## 1. 获取或生成解密器
 
-Windows 64 位（x64）用户可从 [Releases](https://github.com/zhaochong655-prog/sorry-decryptor/releases) 下载程序 ZIP。解压后在该文件夹打开 PowerShell，从第 2 步开始。
+Windows 64 位（x64）用户也可在解压目录打开 PowerShell，运行 `.\sorry-decryptor.exe recover ".\Input"` 或使用第 2 步以后的单项命令。
 
 在干净的电脑上安装 [Go](https://go.dev/doc/install)（1.23 或更高版本）。下载仓库 ZIP 并解压，进入包含 `go.mod` 的目录。Windows 可直接双击 **build.cmd**。也可以在 PowerShell 运行以下命令。
 
